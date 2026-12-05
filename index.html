@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA OS — Drive Entegreli İşletme, Finans &amp; Uyum Merkezi</title>
+  <title>VECTRA // KOBİ &amp; Girişim Finans, Bordro ve Uyum Sistemi</title>
   <style>
     :root {
-      --bg: #05070b;
-      --card: rgba(16, 21, 32, 0.84);
-      --card-solid: #101520;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.28);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --cyan: #38bdf8;
-      --cyan-soft: rgba(56, 189, 248, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --rose: #f43f5e;
-      --rose-soft: rgba(244, 63, 94, 0.14);
-      --violet: #a78bfa;
-      --radius: 16px;
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      /* OKLCH Perceptual Palette — Titanium Graphite + Solar Vermilion + Acid Volt */
+      --bg: oklch(0.115 0.008 265);
+      --bg-2: oklch(0.145 0.010 265);
+      --surface: oklch(0.165 0.011 265 / 0.86);
+      --surface-solid: oklch(0.165 0.011 265);
+      --surface-hi: oklch(0.205 0.013 265);
+      --border: oklch(0.32 0.012 265 / 0.45);
+      --border-hi: oklch(0.68 0.21 32 / 0.72);
+      --text: oklch(0.965 0.004 265);
+      --muted: oklch(0.71 0.012 265);
+      --coral: oklch(0.68 0.21 32);
+      --coral-soft: oklch(0.68 0.21 32 / 0.14);
+      --volt: oklch(0.87 0.19 114);
+      --volt-soft: oklch(0.87 0.19 114 / 0.13);
+      --amber: oklch(0.80 0.16 78);
+      --amber-soft: oklch(0.80 0.16 78 / 0.14);
+      --crimson: oklch(0.64 0.22 20);
+      --crimson-soft: oklch(0.64 0.22 20 / 0.15);
+      --radius: 4px;
+      --radius-md: 6px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,77 +43,136 @@
       overflow-x: hidden;
     }
 
-    .bg-glow {
+    /* Kinetic 3D Horizon & Telemetry Canvas */
+    #kineticBg {
       position: fixed;
       inset: 0;
-      pointer-events: none;
+      width: 100%;
+      height: 100%;
       z-index: 0;
-      background:
-        radial-gradient(60% 45% at 15% 0%, rgba(16, 185, 129, 0.12), transparent 60%),
-        radial-gradient(50% 40% at 88% 10%, rgba(56, 189, 248, 0.10), transparent 60%),
-        radial-gradient(45% 40% at 50% 100%, rgba(167, 139, 250, 0.08), transparent 60%);
+      pointer-events: none;
+      opacity: 0.72;
     }
 
-    .bg-grid {
+    /* Subtle scanline & industrial vignette */
+    .vignette {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       z-index: 0;
-      background-image:
-        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      pointer-events: none;
+      background:
+        radial-gradient(65% 48% at 12% 0%, oklch(0.68 0.21 32 / 0.13), transparent 62%),
+        radial-gradient(50% 42% at 90% 8%, oklch(0.87 0.19 114 / 0.08), transparent 60%),
+        linear-gradient(180deg, transparent 0%, oklch(0.08 0.008 265 / 0.65) 100%);
+    }
+
+    /* Live Telemetry Marquee Strip */
+    .ticker-bar {
+      position: relative;
+      z-index: 2;
+      background: oklch(0.095 0.008 265 / 0.92);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 32px;
+      animation: tickerMove 28s linear infinite;
+      will-change: transform;
+    }
+
+    .ticker-bar:hover .ticker-track { animation-play-state: paused; }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ticker-item strong { color: var(--text); font-weight: 700; }
+    .ticker-item .t-volt { color: var(--volt); }
+    .ticker-item .t-coral { color: var(--coral); }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     .app {
       position: relative;
       z-index: 1;
-      max-width: 1300px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 20px 64px;
+      padding: 24px 24px 64px;
     }
 
+    /* Top Bar — Sharp Architectural Frame */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      padding: 14px 18px;
-      background: rgba(12, 16, 24, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      gap: 16px;
+      padding: 12px 16px;
+      background: oklch(0.135 0.01 265 / 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      margin-bottom: 22px;
+      border-radius: var(--radius-md);
+      margin-bottom: 32px;
       flex-wrap: wrap;
+      position: sticky;
+      top: 12px;
+      z-index: 10;
     }
 
     .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      width: 36px;
+      height: 36px;
+      background: var(--coral);
+      color: #0b0c10;
       display: grid;
       place-items: center;
-      color: #03130f;
+      font-family: var(--mono);
       font-weight: 900;
-      font-size: 17px;
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.35);
+      font-size: 16px;
+      clip-path: polygon(0 0, 82% 0, 100% 22%, 100% 100%, 18% 100%, 0 78%);
+      box-shadow: 0 0 24px oklch(0.68 0.21 32 / 0.4);
+      transition: transform 0.3s var(--ease);
     }
 
-    .brand-text h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
-    .brand-text p { font-size: 12px; color: var(--muted); }
+    .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.06); }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: var(--mono);
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
 
     .nav-tabs {
       display: flex;
-      gap: 5px;
-      background: rgba(5, 7, 11, 0.65);
-      padding: 5px;
-      border-radius: 12px;
+      gap: 4px;
+      background: oklch(0.10 0.008 265 / 0.85);
+      padding: 4px;
       border: 1px solid var(--border);
+      border-radius: var(--radius);
       flex-wrap: wrap;
     }
 
@@ -117,150 +180,263 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 600;
+      padding: 8px 12px;
+      min-height: 36px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.2s var(--ease);
     }
 
-    .tab-btn:hover { color: var(--text); }
+    .tab-btn:hover { color: var(--text); background: oklch(0.18 0.01 265); }
 
     .tab-btn.active {
-      background: var(--card-solid);
-      color: var(--text);
-      border-color: var(--border-strong);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      background: var(--coral);
+      color: #0a0b0e;
+      border-color: var(--coral);
+      box-shadow: 0 0 18px oklch(0.68 0.21 32 / 0.35);
     }
 
     .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
     button.btn {
-      font-family: inherit;
+      font-family: var(--mono);
       cursor: pointer;
       border: 1px solid var(--border);
-      background: var(--card-solid);
+      background: var(--bg-2);
       color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-
-    button.btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-
-    button.btn-primary {
-      background: linear-gradient(135deg, var(--emerald), #059669);
-      color: #03130f;
-      border-color: transparent;
+      padding: 8px 12px;
+      min-height: 36px;
+      border-radius: var(--radius);
+      font-size: 11.5px;
       font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: all 0.2s var(--ease);
     }
 
-    button.btn-primary:hover { filter: brightness(1.08); }
+    button.btn:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+      transform: translateY(-1px);
+    }
+
+    button.btn:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--volt);
+      outline-offset: 2px;
+    }
+
+    button.btn-volt {
+      background: var(--volt);
+      color: #090a0d;
+      border-color: var(--volt);
+    }
+
+    button.btn-volt:hover {
+      background: oklch(0.92 0.19 114);
+      color: #090a0d;
+      border-color: var(--volt);
+      box-shadow: 0 0 22px oklch(0.87 0.19 114 / 0.35);
+    }
 
     select, input[type="text"], input[type="number"] {
-      background: rgba(5, 7, 11, 0.78);
+      background: oklch(0.105 0.008 265);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 11px;
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      min-height: 36px;
       font-size: 13px;
       font-family: inherit;
+      transition: border-color 0.2s var(--ease);
     }
 
+    select:hover, input[type="text"]:hover, input[type="number"]:hover {
+      border-color: oklch(0.5 0.02 265);
+    }
+
+    /* Hero — Left Aligned Industrial Precision */
     .hero {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 20px;
-      margin-bottom: 20px;
+      gap: 24px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
 
-    .hero-eyebrow {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--emerald);
-      background: var(--emerald-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      color: var(--volt);
+      margin-bottom: 12px;
     }
 
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
+    .pulse-sq {
+      width: 8px;
+      height: 8px;
+      background: var(--volt);
+      display: inline-block;
+      animation: blinkPulse 1.6s ease-in-out infinite;
     }
 
-    .hero h2 { font-size: clamp(22px, 3.4vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
-    .hero p { color: var(--muted); font-size: 13.5px; max-width: 680px; margin-top: 6px; }
+    @keyframes blinkPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .hero h2 {
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      max-width: 18ch;
+    }
+
+    .hero h2 span { color: var(--coral); }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 62ch;
+      margin-top: 12px;
+    }
 
     .presets { display: flex; gap: 8px; flex-wrap: wrap; }
-    .preset-btn.active { border-color: var(--emerald); background: var(--emerald-soft); color: #6ee7b7; }
+    .preset-btn.active {
+      border-color: var(--volt);
+      background: var(--volt-soft);
+      color: var(--volt);
+    }
 
+    /* Structural Futuristic Card with Mouse Spotlight & Corner Ticks */
     .card {
-      background: var(--card);
+      position: relative;
+      background: var(--surface);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+      overflow: hidden;
     }
 
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), oklch(0.68 0.21 32 / 0.11), transparent 65%);
+    }
+
+    .card:hover::before { opacity: 1; }
+    .card:hover { border-color: oklch(0.45 0.04 32 / 0.65); }
+
+    /* Corner architectural brackets */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 14px;
+      height: 14px;
+      border-top: 2px solid var(--coral);
+      border-right: 2px solid var(--coral);
+      opacity: 0.45;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .card:hover::after { opacity: 1; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 13px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
     .kpi-label {
-      font-size: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--muted);
-      font-weight: 600;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .kpi-value {
-      font-size: 25px;
+      font-size: 28px;
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-family: var(--mono);
+      color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .kpi-sub { margin-top: 6px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
 
-    .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-    .pill-ok { background: var(--emerald-soft); color: #6ee7b7; }
-    .pill-warn { background: var(--amber-soft); color: #fcd34d; }
-    .pill-bad { background: var(--rose-soft); color: #fda4af; }
-    .pill-info { background: var(--cyan-soft); color: #7dd3fc; }
+    .pill-volt { background: var(--volt-soft); color: var(--volt); }
+    .pill-coral { background: var(--coral-soft); color: var(--coral); }
+    .pill-warn { background: var(--amber-soft); color: var(--amber); }
+    .pill-bad { background: var(--crimson-soft); color: var(--crimson); }
 
     .view { display: none; }
-    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; animation: viewIn 0.35s var(--ease); }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .split-grid {
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 18px;
+      grid-template-columns: 368px 1fr;
+      gap: 16px;
       align-items: start;
     }
 
@@ -275,100 +451,152 @@
       flex-wrap: wrap;
     }
 
-    .card-title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .card-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
 
-    .control { margin-bottom: 14px; }
+    /* Sliders */
+    .control { margin-bottom: 16px; }
     .control:last-child { margin-bottom: 0; }
 
-    .control-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+    }
+
     .control-top label { color: var(--muted); }
-    .control-top output { font-family: var(--mono); font-weight: 700; color: var(--text); }
+    .control-top output {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--volt);
+    }
 
-    input[type="range"] { width: 100%; accent-color: var(--emerald); cursor: pointer; height: 6px; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--coral);
+      cursor: pointer;
+      height: 6px;
+    }
 
-    .chart-box { position: relative; width: 100%; height: 325px; }
+    /* Chart */
+    .chart-box { position: relative; width: 100%; height: 336px; }
     canvas#mainChart { width: 100%; height: 100%; display: block; cursor: crosshair; }
 
     .chart-tooltip {
       position: absolute;
       pointer-events: none;
-      background: rgba(5, 7, 11, 0.94);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      background: oklch(0.10 0.01 265 / 0.96);
+      border: 1px solid var(--coral);
+      border-radius: var(--radius);
       padding: 10px 12px;
-      font-size: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
       opacity: 0;
-      transition: opacity 0.12s ease;
-      min-width: 175px;
-      z-index: 5;
+      transition: opacity 0.14s ease;
+      min-width: 185px;
+      z-index: 6;
     }
 
-    .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+    .legend { display: flex; gap: 16px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
     .legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .dot { width: 8px; height: 8px; display: inline-block; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
 
     .subcard {
-      background: rgba(5, 7, 11, 0.56);
+      background: oklch(0.11 0.008 265 / 0.72);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: var(--radius);
+      padding: 16px;
     }
 
-    .subcard h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-    .subcard p { font-size: 12.5px; color: var(--muted); }
+    .subcard h4 {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
 
+    .subcard p { font-size: 13px; color: var(--muted); }
+
+    /* Tables */
     .matrix-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; }
     th:first-child, td:first-child { text-align: left; }
-    th { color: var(--muted); font-weight: 600; font-size: 11.5px; }
+    th {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
 
-    .heat-cell { border-radius: 8px; font-weight: 700; text-align: center; padding: 9px 10px; }
+    .heat-cell { border-radius: 3px; font-family: var(--mono); font-weight: 700; text-align: center; padding: 8px 10px; }
 
-    /* Compliance Checklist */
+    /* Legal Checklist */
     .law-item {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       align-items: flex-start;
-      padding: 14px;
+      padding: 16px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      background: rgba(5, 7, 11, 0.52);
+      border-radius: var(--radius);
+      background: oklch(0.115 0.008 265 / 0.7);
       margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
     }
+
+    .law-item:hover { border-color: var(--coral); transform: translateX(3px); }
 
     .law-item input[type="checkbox"] {
       width: 18px;
       height: 18px;
       margin-top: 2px;
-      accent-color: var(--emerald);
+      accent-color: var(--volt);
       cursor: pointer;
     }
 
     .law-meta { flex: 1; }
     .law-title { font-size: 13.5px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .law-desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .law-desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; max-width: 72ch; }
 
-    /* Prompt Box */
     .prompt-box {
       font-family: var(--mono);
       font-size: 12px;
       line-height: 1.55;
-      color: #cbd5e1;
-      background: rgba(5, 7, 11, 0.8);
+      color: oklch(0.86 0.01 265);
+      background: oklch(0.095 0.008 265);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius);
       padding: 12px;
       white-space: pre-wrap;
       margin-top: 8px;
     }
 
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
     .field input, .field select { width: 100%; }
 
     .kv-row {
@@ -379,37 +607,17 @@
       font-size: 13px;
       font-variant-numeric: tabular-nums;
     }
-
     .kv-row:last-child { border-bottom: none; }
     .kv-row span:first-child { color: var(--muted); }
     .kv-row strong { font-family: var(--mono); }
 
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--emerald);
-      color: #03130f;
-      font-weight: 700;
-      font-size: 12.5px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.2s ease;
-      pointer-events: none;
-      z-index: 20;
-    }
-
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    /* Lead Magnet Consultation CTA */
+    /* Lead Magnet Consultation Section — Bold Kinetic Architectural Frame */
     .cta-section {
-      margin-top: 28px;
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.10), rgba(16, 21, 32, 0.94) 45%, rgba(56, 189, 248, 0.08));
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      border-radius: 20px;
-      padding: 26px;
+      margin-top: 32px;
+      background: linear-gradient(135deg, oklch(0.18 0.035 32 / 0.85), oklch(0.13 0.01 265 / 0.96) 55%, oklch(0.16 0.03 114 / 0.65));
+      border: 1px solid var(--coral);
+      border-radius: var(--radius-md);
+      padding: 28px;
       position: relative;
       overflow: hidden;
     }
@@ -418,139 +626,147 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 18px;
+      gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .cta-header h3 {
-      font-size: clamp(20px, 2.6vw, 26px);
+      font-size: clamp(22px, 2.8vw, 30px);
       font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-top: 6px;
+      letter-spacing: -0.03em;
+      margin-top: 8px;
     }
 
-    .cta-header p {
-      color: var(--muted);
-      font-size: 13.5px;
-      max-width: 640px;
-      margin-top: 6px;
-    }
+    .cta-header p { color: var(--muted); font-size: 14px; max-width: 62ch; margin-top: 8px; }
 
     .cta-services {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
       margin-bottom: 20px;
     }
 
     .service-card {
-      background: rgba(5, 7, 11, 0.62);
+      background: oklch(0.105 0.008 265 / 0.82);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-left: 3px solid var(--coral);
+      border-radius: var(--radius);
       padding: 16px;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
     }
 
-    .service-card h4 {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .service-card p {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .service-card:hover { transform: translateY(-3px); border-left-color: var(--volt); }
+    .service-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .service-card p { font-size: 12.5px; color: var(--muted); }
 
     .cta-form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .cta-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     a.cta-link {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      min-height: 44px;
       gap: 8px;
       text-decoration: none;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: all 0.2s var(--ease);
+    }
+
+    a.cta-wa { background: var(--volt); color: #090a0d; }
+    a.cta-wa:hover { filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 8px 24px oklch(0.87 0.19 114 / 0.3); }
+
+    a.cta-mail { background: var(--coral); color: #090a0d; }
+    a.cta-mail:hover { filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 8px 24px oklch(0.68 0.21 32 / 0.35); }
+
+    a.cta-li { background: transparent; color: var(--text); border: 1px solid var(--border-hi); }
+    a.cta-li:hover { background: var(--coral-soft); transform: translateY(-2px); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--volt);
+      color: #090a0d;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
       padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: all 0.15s ease;
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s var(--ease);
+      pointer-events: none;
+      z-index: 25;
     }
 
-    a.cta-wa {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #03130f;
-    }
-
-    a.cta-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-    a.cta-mail {
-      background: var(--card-solid);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-    }
-
-    a.cta-mail:hover { border-color: var(--cyan); color: #7dd3fc; transform: translateY(-1px); }
-
-    a.cta-li {
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-
-    a.cta-li:hover { background: rgba(56, 189, 248, 0.2); transform: translateY(-1px); }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     footer {
       margin-top: 32px;
-      padding-top: 18px;
+      padding-top: 20px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
       color: var(--muted);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track, .pulse-sq { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
     @media print {
-      .topbar, .presets, .bg-glow, .bg-grid { display: none !important; }
+      .topbar, .presets, .ticker-bar, #kineticBg, .vignette { display: none !important; }
       body { background: #fff; color: #000; }
       .card { border: 1px solid #ccc; background: #fff; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-glow"></div>
-  <div class="bg-grid"></div>
+  <canvas id="kineticBg" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Live Kinetic Telemetry Strip -->
+  <div class="ticker-bar" aria-label="Canlı Finans Telemetrisi">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
 
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">A</div>
+        <div class="brand-mark">V1</div>
         <div class="brand-text">
-          <h1>AURA OS</h1>
-          <p>Drive İş Dosyalarıyla Entegre İşletme &amp; Gelir Merkezi</p>
+          <h1>VECTRA // 01</h1>
+          <p>KOBİ FİNANS · BORDRO · TR UYUM SİSTEMİ</p>
         </div>
       </div>
 
       <nav class="nav-tabs" aria-label="Ana Modüller">
-        <button type="button" class="tab-btn active" data-tab="overview">Gelir Motoru</button>
-        <button type="button" class="tab-btn" data-tab="payroll">TR Bordro &amp; Ekip</button>
-        <button type="button" class="tab-btn" data-tab="legal">TR 2026 Hukuk/KVKK</button>
-        <button type="button" class="tab-btn" data-tab="finance-ai">AI Finans &amp; İçerik</button>
-        <button type="button" class="tab-btn" data-tab="sensitivity">Matris &amp; Tablo</button>
+        <button type="button" class="tab-btn active" data-tab="overview">01 Gelir Motoru</button>
+        <button type="button" class="tab-btn" data-tab="payroll">02 TR Bordro</button>
+        <button type="button" class="tab-btn" data-tab="legal">03 Hukuk/KVKK</button>
+        <button type="button" class="tab-btn" data-tab="finance-ai">04 Analiz &amp; Takvim</button>
+        <button type="button" class="tab-btn" data-tab="sensitivity">05 Matris &amp; Tablo</button>
       </nav>
 
       <div class="top-actions">
@@ -562,56 +778,56 @@
         <button type="button" class="btn" id="btn-csv">CSV</button>
         <button type="button" class="btn" id="btn-json">JSON</button>
         <button type="button" class="btn" id="btn-print">PDF</button>
-        <button type="button" class="btn btn-primary" id="btn-scroll-cta">Ücretsiz Danışmanlık</button>
+        <button type="button" class="btn btn-volt" id="btn-scroll-cta">Danışmanlık Al</button>
       </div>
     </header>
 
-    <section class="hero">
+    <section class="hero reveal">
       <div>
-        <div class="hero-eyebrow"><span class="pulse-dot"></span> Google Drive İş Dosyaları Entegre</div>
-        <h2>Gelir, Bordro, Hukuk ve AI Finans Tek Ekranda</h2>
+        <div class="eyebrow"><span class="pulse-sq"></span> SYS // CANLI İŞLETME TELEMETRİSİ · TR 2026</div>
+        <h2>KOBİ &amp; Girişimler İçin <span>Kinetik</span> Gelir Mimarisi</h2>
         <p>
-          Drive'daki <strong>Finans</strong> (3-Ajan Analiz Ekibi), <strong>HUKUK 2026 KVKK Denetimi</strong>,
-          <strong>Ücret Bordrosu</strong> ve <strong>Instagram/n8n İçerik Takvimi</strong> verileri tek HTML işletim sisteminde birleştirildi.
+          Birim ekonomisi, 2026 Türkiye bordro/işveren maliyeti, 6 başlıklı KVKK/yasal uyum kontrolü ve
+          finansal analiz akışlarını sıfır harici bağımlılıkla tek ekranda yönetin.
         </p>
       </div>
       <div class="presets">
         <button type="button" class="btn preset-btn active" data-preset="micro">Micro-SaaS</button>
-        <button type="button" class="btn preset-btn" data-preset="ai">AI Otomasyon</button>
+        <button type="button" class="btn preset-btn" data-preset="ai">Otomasyon Ajansı</button>
         <button type="button" class="btn preset-btn" data-preset="marketplace">Pazar Yeri</button>
         <button type="button" class="btn preset-btn" data-preset="enterprise">Enterprise</button>
       </div>
     </section>
 
     <!-- Global KPI Bar -->
-    <section class="kpi-grid">
+    <section class="kpi-grid reveal">
       <div class="card">
-        <div class="kpi-label">12. Ay MRR <span class="pill pill-ok" id="kpi-growth-pill">+0%</span></div>
+        <div class="kpi-label">12. Ay MRR <span class="pill pill-volt" id="kpi-growth-pill">+0%</span></div>
         <div class="kpi-value" id="kpi-mrr">$0</div>
         <div class="kpi-sub" id="kpi-mrr-m1">1. Ay: $0</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Yıllık Run-Rate (ARR)</div>
+        <div class="kpi-label">Yıllık ARR</div>
         <div class="kpi-value" id="kpi-arr">$0</div>
         <div class="kpi-sub" id="kpi-cum-rev">12 Ay Toplam: $0</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Tahmini Değerleme <span class="pill pill-info" id="kpi-mult-pill">8x</span></div>
+        <div class="kpi-label">Değerleme <span class="pill pill-coral" id="kpi-mult-pill">8x</span></div>
         <div class="kpi-value" id="kpi-val">$0</div>
         <div class="kpi-sub">ARR çarpanı bazlı</div>
       </div>
       <div class="card">
-        <div class="kpi-label">LTV / CAC <span class="pill pill-ok" id="kpi-health-pill">Güçlü</span></div>
+        <div class="kpi-label">LTV / CAC <span class="pill pill-volt" id="kpi-health-pill">Güçlü</span></div>
         <div class="kpi-value" id="kpi-ltvcac">0.0x</div>
         <div class="kpi-sub" id="kpi-payback-sub">Geri Ödeme: 0.0 ay</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Aylık Ekip Bordrosu</div>
+        <div class="kpi-label">Aylık Bordro</div>
         <div class="kpi-value" id="kpi-payroll">$0</div>
         <div class="kpi-sub" id="kpi-payroll-sub">Net kâra dahil</div>
       </div>
       <div class="card">
-        <div class="kpi-label">TR Hukuk Uyumu <span class="pill pill-warn" id="kpi-law-pill">0/6</span></div>
+        <div class="kpi-label">TR Hukuk <span class="pill pill-warn" id="kpi-law-pill">0/6</span></div>
         <div class="kpi-value" id="kpi-law-score">0%</div>
         <div class="kpi-sub" id="kpi-law-risk">Risk tavanı: ₺0</div>
       </div>
@@ -622,7 +838,7 @@
       <div class="split-grid">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Büyüme Parametreleri</span>
+            <span class="card-title">// Büyüme Parametreleri</span>
             <button type="button" class="btn" id="btn-reset">Sıfırla</button>
           </div>
           <div class="control">
@@ -661,10 +877,10 @@
 
         <div class="card">
           <div class="card-header">
-            <span class="card-title">12 Aylık MRR, Bordro Dahil Net Kâr ve CAC Yörüngesi</span>
+            <span class="card-title">// 12 Aylık MRR, Net Kâr &amp; CAC Yörüngesi</span>
             <div class="legend">
-              <span><i class="dot" style="background:#10b981;"></i>MRR</span>
-              <span><i class="dot" style="background:#38bdf8;"></i>Net Kâr</span>
+              <span><i class="dot" style="background:#ff5a36;"></i>MRR</span>
+              <span><i class="dot" style="background:#d4ff33;"></i>Net Kâr</span>
               <span><i class="dot" style="background:#f59e0b;"></i>CAC</span>
             </div>
           </div>
@@ -674,15 +890,15 @@
           </div>
           <div class="grid-3">
             <div class="subcard">
-              <h4>Birim Ekonomisi</h4>
+              <h4>01 // Birim Ekonomisi</h4>
               <p id="diag-health">Hesaplanıyor...</p>
             </div>
             <div class="subcard">
-              <h4>Kaldıraç Noktası</h4>
+              <h4>02 // Kaldıraç Noktası</h4>
               <p id="diag-lever">Hesaplanıyor...</p>
             </div>
             <div class="subcard">
-              <h4>Başabaş &amp; Bordro Yükü</h4>
+              <h4>03 // Başabaş &amp; Bordro</h4>
               <p id="diag-cash">Hesaplanıyor...</p>
             </div>
           </div>
@@ -690,24 +906,24 @@
       </div>
     </section>
 
-    <!-- TAB 2: TR PAYROLL & TEAM COST (From Drive Bordro Sheet) -->
+    <!-- TAB 2: TR PAYROLL -->
     <section id="view-payroll" class="view">
       <div class="split-grid">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">TR 2026 Ücret Bordrosu &amp; İşveren Maliyeti</span>
-            <span class="pill pill-info">Drive: Ücret Bordrosu</span>
+            <span class="card-title">// TR 2026 Ücret Bordrosu</span>
+            <span class="pill pill-coral">SGK + Vergi</span>
           </div>
           <div class="field">
             <label for="pay-headcount">Ekip / Çalışan Sayısı</label>
             <input id="pay-headcount" type="number" min="0" max="500" value="2" />
           </div>
           <div class="field">
-            <label for="pay-gross">Kişi Başı Aylık Brüt Ücret (₺)</label>
+            <label for="pay-gross">Kişi Başı Brüt Ücret (₺)</label>
             <input id="pay-gross" type="number" min="0" step="1000" value="52507" />
           </div>
           <div class="field">
-            <label for="pay-bonus">Kişi Başı İkramiye / Prim (₺)</label>
+            <label for="pay-bonus">İkramiye / Prim (₺)</label>
             <input id="pay-bonus" type="number" min="0" step="500" value="0" />
           </div>
           <div class="field">
@@ -719,8 +935,8 @@
             <input id="pay-road" type="number" min="0" step="250" value="3000" />
           </div>
           <div class="field" style="display:flex; align-items:center; gap:8px; margin-top:12px;">
-            <input id="pay-include" type="checkbox" checked style="width:17px; height:17px; accent-color:var(--emerald);" />
-            <label for="pay-include" style="margin:0; cursor:pointer; color:var(--text);">
+            <input id="pay-include" type="checkbox" checked style="width:18px; height:18px; accent-color:var(--volt);" />
+            <label for="pay-include" style="margin:0; cursor:pointer; color:var(--text); text-transform:none; font-family:var(--font); font-size:13px;">
               Toplam ekip maliyetini Gelir Motoru net kârından düş
             </label>
           </div>
@@ -728,75 +944,71 @@
 
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Kişi Başı ve Toplam İşveren Maliyeti Dökümü (2026 Oranları)</span>
+            <span class="card-title">// Kişi Başı &amp; Toplam İşveren Maliyeti Dökümü</span>
           </div>
           <div class="grid-2">
             <div class="subcard">
-              <h4>Çalışan Kesintileri &amp; Net Ücret (1 Kişi)</h4>
+              <h4>Çalışan Kesintileri &amp; Net (1 Kişi)</h4>
               <div id="payroll-employee-rows"></div>
             </div>
             <div class="subcard">
-              <h4>İşveren Payı &amp; Toplam Ekip Gideri</h4>
+              <h4>İşveren Payı &amp; Ekip Toplamı</h4>
               <div id="payroll-employer-rows"></div>
             </div>
           </div>
           <p style="font-size:12px; color:var(--muted); margin-top:14px;">
-            Kaynak yapısı: Drive <code>(Yasal Düzeltmeli) Ücret Bordrosu</code>. SGK İşçi (%14), İşsizlik İşçi (%1),
-            SGK İşveren (%15,5 - 5 puan indirimli), İşsizlik İşveren (%2), Damga Vergisi (%0,759) ve ilk dilim Gelir Vergisi (%15) esas alınmıştır.
+            SGK İşçi (%14), İşsizlik İşçi (%1), SGK İşveren (%15,5 - 5 puan indirimli), İşsizlik İşveren (%2),
+            Damga Vergisi (%0,759) ve ilk dilim Gelir Vergisi (%15) esas alınmıştır.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: TR 2026 LEGAL & KVKK AUDITOR (From Drive HUKUK Doc) -->
+    <!-- TAB 3: TR 2026 LEGAL & KVKK -->
     <section id="view-legal" class="view">
       <div class="card">
         <div class="card-header">
           <div>
-            <span class="card-title">Türkiye 2026 Uygulama &amp; Web Yasal Uyum Denetçisi</span>
+            <span class="card-title">// Türkiye 2026 Yasal &amp; KVKK Uyum Denetçisi</span>
             <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">
-              Drive'daki <code>HUKUK: Uygulamanı Türkiye için tarayan kontrol promptu</code> dokümanındaki 6 zorunlu başlık ve 2026 ceza üst sınırları.
+              6502, 6563 ETK, 5846 FSEK, 5651 Yer Sağlayıcı ve 6698 KVKK (m.9/10/12) 2026 üst sınır kontrol listesi.
             </p>
           </div>
-          <button type="button" class="btn btn-primary" id="btn-copy-law">Denetim Promptunu Kopyala</button>
+          <button type="button" class="btn btn-volt" id="btn-copy-law">Denetim Özeti Kopyala</button>
         </div>
-
         <div id="lawChecklist"></div>
       </div>
     </section>
 
-    <!-- TAB 4: AI FINANCE SQUAD & CONTENT CALENDAR (From Drive Finans & Instagram CSV) -->
+    <!-- TAB 4: FINANCIAL ANALYSIS & CONTENT CALENDAR -->
     <section id="view-finance-ai" class="view">
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">3-Ajanlı AI Finans &amp; Borsa Analiz Ekibi</span>
-            <span class="pill pill-info">Drive: Finans</span>
+            <span class="card-title">// 3-Adımlı Finans &amp; Borsa Araştırma Ekibi</span>
+            <span class="pill pill-coral">Modüler Şablon</span>
           </div>
           <div class="field">
             <label for="fin-ticker">Hedef Hisse / Şirket Kodu (Örn: TSLA, NVDA, THYAO)</label>
             <input id="fin-ticker" type="text" value="NVDA" />
           </div>
-
           <div class="subcard" style="margin-bottom:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <h4>1. Kıdemli Pazar Araştırmacısı</h4>
+              <h4>01 // Kıdemli Pazar Araştırmacısı</h4>
               <button type="button" class="btn copy-prompt-btn" data-prompt="p1">Kopyala</button>
             </div>
             <div class="prompt-box" id="p1"></div>
           </div>
-
           <div class="subcard" style="margin-bottom:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <h4>2. Excel Finansal Model Oluşturucu</h4>
+              <h4>02 // Excel Finansal Model Oluşturucu</h4>
               <button type="button" class="btn copy-prompt-btn" data-prompt="p2">Kopyala</button>
             </div>
             <div class="prompt-box" id="p2"></div>
           </div>
-
           <div class="subcard">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <h4>3. Bilanço &amp; Kazanç Gözden Geçirici</h4>
+              <h4>03 // Bilanço &amp; Kazanç Gözden Geçirici</h4>
               <button type="button" class="btn copy-prompt-btn" data-prompt="p3">Kopyala</button>
             </div>
             <div class="prompt-box" id="p3"></div>
@@ -805,18 +1017,14 @@
 
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Drive İş &amp; Otomasyon İçerik Takvimi</span>
-            <span class="pill pill-ok">Drive: Instagram İçerik Takvimi</span>
+            <span class="card-title">// Otomasyon &amp; İçerik Yayın Takvimi</span>
+            <span class="pill pill-volt">n8n · Planlı</span>
           </div>
-          <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">
-            Google Drive'daki planlı içerik ve otomasyon akışlarınız aşağıda listelenmiştir. Yeni kayıt ekleyebilir veya durumu güncelleyebilirsiniz.
-          </p>
-
           <div class="matrix-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>İçerik / Otomasyon Fikri</th>
+                  <th>İçerik / Otomasyon Görevi</th>
                   <th>Tarih</th>
                   <th>Durum</th>
                 </tr>
@@ -824,36 +1032,25 @@
               <tbody id="contentCalendarBody"></tbody>
             </table>
           </div>
-
-          <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
-            <input id="new-idea" type="text" placeholder="Yeni içerik veya otomasyon görevi ekle..." style="flex:1; min-width:200px;" />
-            <button type="button" class="btn btn-primary" id="btn-add-idea">Takvime Ekle</button>
-          </div>
-
-          <div class="subcard" style="margin-top:16px;">
-            <h4>Drive'daki Diğer İş &amp; Proje Varlıkları</h4>
-            <p style="margin-top:6px;">
-              • <strong>İş Başvuru Otomasyonu Kiti</strong> (<code>is-basvuru-otomasyonu-kiti.pdf</code>)<br/>
-              • <strong>YouTube Çocuk Kanalı Otomasyon Rehberi</strong> &amp; <strong>Reel İzleyen Ajan</strong><br/>
-              • <strong>TNC Group Projeleri</strong> (Kriz Yönetimi, Kurumsal İletişim, Satış Sonrası Destek)
-            </p>
+          <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
+            <input id="new-idea" type="text" placeholder="Yeni otomasyon veya içerik görevi ekle..." style="flex:1; min-width:200px;" />
+            <button type="button" class="btn btn-volt" id="btn-add-idea">Ekle</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 5: SENSITIVITY MATRIX & LEDGER -->
+    <!-- TAB 5: MATRIX & LEDGER -->
     <section id="view-sensitivity" class="view">
-      <div class="card" style="margin-bottom:18px;">
+      <div class="card" style="margin-bottom:16px;">
         <div class="card-header">
-          <span class="card-title">Churn × ARPU Duyarlılık Matrisi (12. Ay ARR)</span>
+          <span class="card-title">// Churn × ARPU Duyarlılık Matrisi (12. Ay ARR)</span>
         </div>
         <div class="matrix-wrap"><table id="matrixTable"></table></div>
       </div>
-
       <div class="card">
         <div class="card-header">
-          <span class="card-title">12 Aylık Detaylı Nakit Akışı Tablosu</span>
+          <span class="card-title">// 12 Aylık Detaylı Nakit Akışı Tablosu</span>
         </div>
         <div class="matrix-wrap">
           <table>
@@ -877,40 +1074,40 @@
       </div>
     </section>
 
-    <!-- LEAD MAGNET: CONSULTATION & CONTACT CTA -->
-    <section class="cta-section" id="danismanlik">
+    <!-- LEAD MAGNET: CONSULTATION CTA -->
+    <section class="cta-section reveal" id="danismanlik">
       <div class="cta-header">
         <div>
-          <span class="pill pill-ok">KOBİ &amp; Girişimcilere Özel Ücretsiz Ön Analiz</span>
-          <h3>İşletmenize Özel Otomasyon, Dashboard &amp; Yazılım Kurulumu</h3>
+          <span class="pill pill-volt">KOBİ &amp; Girişimlere Özel Ücretsiz Ön Analiz</span>
+          <h3>İşletmenize Özel Otomasyon, Web Paneli &amp; Yazılım Kurulumu</h3>
           <p>
-            Bu ücretsiz aracı beğendiniz mi? Şirketinizin gelir takibi, n8n/AI iş akışı otomasyonu, veri toplama veya
-            özel web paneli ihtiyaçları için <strong>Yunus Emre Sağlam</strong> ile doğrudan iletişime geçin.
+            Manuel operasyonları azaltmak, şirketinize özel finans/bordro/satış paneli veya n8n iş akışı
+            otomasyonu kurmak için <strong>Yunus Emre Sağlam</strong> ile doğrudan iletişime geçin.
           </p>
         </div>
-        <div style="text-align:right; font-size:12px; color:var(--muted);">
-          <strong style="color:var(--text); display:block; font-size:13.5px;">Yunus Emre Sağlam</strong>
-          Yazılım &amp; Otomasyon Danışmanlığı
+        <div style="text-align:right; font-family:var(--mono); font-size:11.5px; color:var(--muted);">
+          <strong style="color:var(--text); display:block; font-size:13px;">YUNUS EMRE SAĞLAM</strong>
+          YAZILIM &amp; OTOMASYON DANIŞMANLIĞI
         </div>
       </div>
 
       <div class="cta-services">
         <div class="service-card">
-          <h4>1. AI &amp; n8n İş Akışı Otomasyonu</h4>
-          <p>Tekrarlayan e-posta, CRM, Google Sheets, içerik ve raporlama süreçlerinizi 7/24 çalışan otonom sistemlere dönüştürüyoruz.</p>
+          <h4>01 // n8n &amp; İş Akışı Otomasyonu</h4>
+          <p>E-posta, CRM, Google Sheets, fatura ve haftalık raporlama süreçlerinizi 7/24 çalışan otonom sistemlere dönüştürün.</p>
         </div>
         <div class="service-card">
-          <h4>2. Özel Web Paneli &amp; Finans Dashboard</h4>
-          <p>İşletmenize özel satış, bordro, stok, birim ekonomisi ve KPI takip arayüzlerini hızlı ve mobil uyumlu şekilde kuruyoruz.</p>
+          <h4>02 // Özel Web Paneli &amp; Finans Dashboard</h4>
+          <p>İşletmenize özel satış, bordro, stok, birim ekonomisi ve KPI ekranlarını yüksek hızlı ve mobil uyumlu şekilde kuruyoruz.</p>
         </div>
         <div class="service-card">
-          <h4>3. Veri Toplama &amp; Teknik Uyum</h4>
-          <p>Otomatik fiyat/rakip veri akışları, bot entegrasyonları ve Türkiye 2026 KVKK/yasal teknik ön kontrol desteği sunuyoruz.</p>
+          <h4>03 // Veri Toplama &amp; TR Teknik Uyum</h4>
+          <p>Otomatik fiyat/rakip veri akışları, bot entegrasyonları ve Türkiye 2026 KVKK/yasal teknik ön kontrol desteği.</p>
         </div>
       </div>
 
-      <div class="subcard" style="background:rgba(5, 7, 11, 0.72);">
-        <h4 style="margin-bottom:10px;">30 Saniyede Projenizi İletin (Doğrudan WhatsApp veya E-posta)</h4>
+      <div class="subcard">
+        <h4>30 Saniyede Projenizi İletin</h4>
         <div class="cta-form-grid">
           <div class="field" style="margin:0;">
             <label for="lead-name">Adınız / Şirketiniz</label>
@@ -919,7 +1116,7 @@
           <div class="field" style="margin:0;">
             <label for="lead-service">İhtiyaç Alanı</label>
             <select id="lead-service">
-              <option value="AI & n8n İş Akışı Otomasyonu">AI &amp; n8n İş Akışı Otomasyonu</option>
+              <option value="n8n & İş Akışı Otomasyonu">n8n &amp; İş Akışı Otomasyonu</option>
               <option value="Özel Web Paneli / Finans Dashboard">Özel Web Paneli / Finans Dashboard</option>
               <option value="Web Scraping & Veri Botu">Web Scraping &amp; Veri Botu</option>
               <option value="KOBİ Dijital Dönüşüm Danışmanlığı">KOBİ Dijital Dönüşüm Danışmanlığı</option>
@@ -930,31 +1127,165 @@
             <input id="lead-note" type="text" placeholder="Örn: Haftalık satış raporlarını otomatikleştirmek istiyoruz" />
           </div>
         </div>
-
         <div class="cta-actions">
           <a id="cta-wa-link" class="cta-link cta-wa" href="https://wa.me/905330849027" target="_blank" rel="noopener noreferrer">
             WhatsApp ile Hızlı Teklif Al
           </a>
           <a id="cta-mail-link" class="cta-link cta-mail" href="mailto:saglam.yunsemre12@gmail.com">
-            E-posta Gönder (saglam.yunsemre12@gmail.com)
+            E-posta Gönder
           </a>
           <a class="cta-link cta-li" href="https://www.linkedin.com/in/yunus-emre-sa%C4%9Flam-44649a359" target="_blank" rel="noopener noreferrer">
             LinkedIn Profili
           </a>
-          <span style="font-size:11.5px; color:var(--muted);">Verileriniz sunucuda saklanmaz; doğrudan mesaj uygulamanız açılır.</span>
+          <span style="font-size:11.5px; color:var(--muted);">Veriler sunucuda tutulmaz; doğrudan mesaj uygulamanız açılır.</span>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>AURA OS — Sıfır harici bağımlılık, KVKK uyumlu yerel font, tek dosya HTML uygulaması.</span>
-      <span>Finansal projeksiyonlar simülasyondur; hukuki başlıklar kontrol listesidir, hukuki görüş değildir.</span>
+      <span>VECTRA // 01 — OKLCH Kinetik Arayüz · Yerel Font · Sıfır Harici Bağımlılık</span>
+      <span>Finansal projeksiyonlar simülasyondur; hukuki başlıklar kontrol listesidir.</span>
     </footer>
   </div>
 
   <div class="toast" id="toast">Kopyalandı</div>
 
   <script>
+    /* ============================================================
+       1. KINETIC 3D PERSPECTIVE HORIZON & TELEMETRY NODES CANVAS
+       Pauses automatically on hidden tab & respects reduced-motion
+       ============================================================ */
+    (function initKineticCanvas() {
+      const bg = document.getElementById('kineticBg');
+      const g = bg.getContext('2d');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let rafId = null;
+      let w = 0, h = 0, t = 0;
+      let mx = 0.5, my = 0.35;
+
+      const nodes = Array.from({ length: 28 }, (_, i) => ({
+        x: (i * 37) % 100 / 100,
+        y: (i * 53) % 100 / 100,
+        vx: ((i % 2 === 0 ? 1 : -1) * (0.00018 + (i % 5) * 0.00005)),
+        vy: ((i % 3 === 0 ? 1 : -1) * (0.00014 + (i % 4) * 0.00004)),
+        r: 1.5 + (i % 3) * 0.8
+      }));
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        bg.width = Math.round(w * dpr);
+        bg.height = Math.round(h * dpr);
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function frame() {
+        t += 0.008;
+        g.clearRect(0, 0, w, h);
+
+        // Moving futuristic perspective grid (horizon)
+        const horizon = h * (0.58 + (my - 0.5) * 0.08);
+        const cx = w * (0.5 + (mx - 0.5) * 0.12);
+
+        g.strokeStyle = 'rgba(255, 90, 54, 0.09)';
+        g.lineWidth = 1;
+
+        // Vertical perspective rays
+        for (let i = -8; i <= 8; i++) {
+          g.beginPath();
+          g.moveTo(cx + i * 24, horizon);
+          g.lineTo(cx + i * 210, h + 40);
+          g.stroke();
+        }
+
+        // Animated horizontal depth lines
+        for (let j = 0; j < 11; j++) {
+          const p = ((j / 11) + (t * 0.18)) % 1;
+          const y = horizon + Math.pow(p, 2.15) * (h - horizon + 40);
+          g.strokeStyle = `rgba(212, 255, 51, ${(p * 0.11).toFixed(3)})`;
+          g.beginPath();
+          g.moveTo(0, y);
+          g.lineTo(w, y);
+          g.stroke();
+        }
+
+        // Floating kinetic telemetry nodes & connections
+        nodes.forEach((n, idx) => {
+          n.x = (n.x + n.vx + 1) % 1;
+          n.y = (n.y + n.vy + 1) % 1;
+          const px = n.x * w;
+          const py = n.y * h * 0.72;
+
+          for (let k = idx + 1; k < nodes.length; k++) {
+            const n2 = nodes[k];
+            const dx = px - n2.x * w;
+            const dy = py - n2.y * h * 0.72;
+            const d = Math.hypot(dx, dy);
+            if (d < 140) {
+              g.strokeStyle = `rgba(255, 90, 54, ${((1 - d / 140) * 0.12).toFixed(3)})`;
+              g.beginPath();
+              g.moveTo(px, py);
+              g.lineTo(n2.x * w, n2.y * h * 0.72);
+              g.stroke();
+            }
+          }
+
+          g.fillStyle = idx % 3 === 0 ? 'rgba(212, 255, 51, 0.55)' : 'rgba(255, 90, 54, 0.45)';
+          g.fillRect(px - n.r, py - n.r, n.r * 2, n.r * 2);
+        });
+
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function start() {
+        if (reduced.matches || document.hidden || rafId) return;
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function stop() {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', e => {
+        mx = e.clientX / Math.max(1, window.innerWidth);
+        my = e.clientY / Math.max(1, window.innerHeight);
+      }, { passive: true });
+      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+      reduced.addEventListener('change', () => reduced.matches ? stop() : start());
+
+      resize();
+      start();
+    })();
+
+    /* Card Pointer Spotlight */
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    });
+
+    /* Scroll Reveal (IntersectionObserver — inspired by grove.js) */
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add('visible');
+            obs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       2. BUSINESS, PAYROLL, LEGAL & LEAD MAGNET ENGINE
+       ============================================================ */
     const CURRENCY = {
       USD: { symbol: '$', rate: 1 },
       EUR: { symbol: '€', rate: 0.92 },
@@ -963,73 +1294,23 @@
 
     const PRESETS = {
       micro:       { visitors: 15000,  conv: 2.8, arpu: 39,   growth: 14, churn: 3.5, cac: 75,   margin: 84, mult: 8 },
-      ai:          { visitors: 60000,  conv: 3.2, arpu: 99,   growth: 20, churn: 4.5, cac: 180,  margin: 74, mult: 12 },
+      ai:          { visitors: 45000,  conv: 3.0, arpu: 149,  growth: 18, churn: 3.0, cac: 240,  margin: 78, mult: 11 },
       marketplace: { visitors: 180000, conv: 1.6, arpu: 55,   growth: 16, churn: 5.0, cac: 95,   margin: 68, mult: 9 },
       enterprise:  { visitors: 90000,  conv: 0.7, arpu: 1200, growth: 10, churn: 1.5, cac: 2800, margin: 82, mult: 14 }
     };
 
     const TR_LAWS = [
-      {
-        id: 'law-6502',
-        title: '1. Ödeme Ekranı ve Abonelik (6502 sayılı Kanun)',
-        penalty: 10837065,
-        penaltyLabel: '3.973 ₺ / işlem — 10.837.065 ₺ üst sınır',
-        desc: 'Toplam fiyat, yenileme periyodu, otomatik yenileme, iptal yöntemi ve cayma hakkı açıkça gösteriliyor mu?',
-        checked: true
-      },
-      {
-        id: 'law-6563',
-        title: '2. Ticari E-Posta ve Tanıtım İletileri (6563 ETK)',
-        penalty: 42930,
-        penaltyLabel: '14.309 ₺ – 42.930 ₺ üst sınır',
-        desc: 'Gönderen kimliği, iletişim adresi ve çalışan ret/çıkış linki mevcut mu; onaysız toplu mail engellendi mi?',
-        checked: false
-      },
-      {
-        id: 'law-5846',
-        title: '3. Kullanıcı Telifli İçerik Kaldırma (5846 FSEK)',
-        penalty: 365000,
-        penaltyLabel: '365.000 ₺ adli para cezası seçeneği',
-        desc: 'Kullanıcı yüklemeleri için hak sahibi bildirim ve hızlı kaldırma (uyar-kaldır) mekanizması var mı?',
-        checked: true
-      },
-      {
-        id: 'law-5651',
-        title: '4. Yer Sağlayıcı Yükümlülükleri (5651 sayılı Kanun)',
-        penalty: 1000000,
-        penaltyLabel: '1.000.000 ₺ nominal üst sınır',
-        desc: 'Kullanıcı içeriği varsa şikayet kanalı, yer sağlayıcı iletişim bilgisi ve trafik log politikası tanımlı mı?',
-        checked: false
-      },
-      {
-        id: 'law-kvkk10',
-        title: '5. Aydınlatma Metni (6698 KVKK m.10)',
-        penalty: 1709200,
-        penaltyLabel: '1.709.200 ₺ üst sınır (KVKK m.18/1-a)',
-        desc: 'Toplanan kişisel veriler, amaç, saklama süresi ve kullanıcı hakları ilk kullanımdan önce sunuluyor mu?',
-        checked: false
-      },
-      {
-        id: 'law-kvkk9',
-        title: '6. Yurt Dışına Veri Çıkışı & Harici Kaynaklar (KVKK m.9/12)',
-        penalty: 17092242,
-        penaltyLabel: '17.092.242 ₺ Kurul veri güvenliği üst sınırı',
-        desc: 'Google Fonts, harici CDN/SDK ve yurt dışı sunucu aktarımları yerel barındırma veya açık rıza/dayanak ile korundu mu?',
-        checked: true
-      }
+      { id: 'law-6502', title: '1. Ödeme Ekranı ve Abonelik (6502 sayılı Kanun)', penalty: 10837065, penaltyLabel: '3.973 ₺ – 10.837.065 ₺', desc: 'Toplam fiyat, yenileme periyodu, otomatik yenileme, iptal yöntemi ve cayma hakkı açıkça gösteriliyor mu?', checked: true },
+      { id: 'law-6563', title: '2. Ticari E-Posta ve Tanıtım İletileri (6563 ETK)', penalty: 42930, penaltyLabel: '14.309 ₺ – 42.930 ₺', desc: 'Gönderen kimliği, iletişim adresi ve çalışan ret/çıkış linki mevcut mu; onaysız toplu mail engellendi mi?', checked: false },
+      { id: 'law-5846', title: '3. Kullanıcı Telifli İçerik Kaldırma (5846 FSEK)', penalty: 365000, penaltyLabel: '365.000 ₺', desc: 'Kullanıcı yüklemeleri için hak sahibi bildirim ve hızlı kaldırma (uyar-kaldır) mekanizması var mı?', checked: true },
+      { id: 'law-5651', title: '4. Yer Sağlayıcı Yükümlülükleri (5651 sayılı Kanun)', penalty: 1000000, penaltyLabel: '1.000.000 ₺', desc: 'Kullanıcı içeriği varsa şikayet kanalı, yer sağlayıcı iletişim bilgisi ve trafik log politikası tanımlı mı?', checked: false },
+      { id: 'law-kvkk10', title: '5. Aydınlatma Metni (6698 KVKK m.10)', penalty: 1709200, penaltyLabel: '1.709.200 ₺', desc: 'Toplanan kişisel veriler, amaç, saklama süresi ve kullanıcı hakları ilk kullanımdan önce sunuluyor mu?', checked: false },
+      { id: 'law-kvkk9', title: '6. Yurt Dışına Veri Çıkışı & Harici Kaynaklar (KVKK m.9/12)', penalty: 17092242, penaltyLabel: '17.092.242 ₺', desc: 'Google Fonts, harici CDN/SDK ve yurt dışı sunucu aktarımları yerel barındırma veya açık rıza ile korundu mu?', checked: true }
     ];
 
     const CONTENT_ITEMS = [
-      {
-        idea: 'Yapay zeka ve n8n ile otomatik içerik üretimi ve dijital girişimcilik: Sıfırdan haftalık planlama rehberi',
-        date: '2026-10-30 03:21',
-        status: 'Planlandı'
-      },
-      {
-        idea: 'Yapay zeka ve n8n ile otomatik içerik üretimi ve dijital girişimcilik: 2. Yayın',
-        date: '2026-11-02 18:00',
-        status: 'Planlandı'
-      }
+      { idea: 'n8n ile otomatik içerik üretimi ve dijital girişimcilik: Sıfırdan haftalık planlama rehberi', date: '2026-10-30 03:21', status: 'Planlandı' },
+      { idea: 'n8n & iş akışı otomasyonu ile haftalık raporlama: 2. Yayın', date: '2026-11-02 18:00', status: 'Planlandı' }
     ];
 
     const els = {
@@ -1085,6 +1366,20 @@
       return '₺' + Math.round(val).toLocaleString('tr-TR');
     }
 
+    function updateTicker(res, payroll) {
+      const done = TR_LAWS.filter(l => l.checked).length;
+      const items = [
+        `<span class="ticker-item">12.AY MRR <strong class="t-volt">${fmtMoney(res.rows[11].mrr)}</strong></span>`,
+        `<span class="ticker-item">ARR <strong class="t-coral">${fmtMoney(res.arr)}</strong></span>`,
+        `<span class="ticker-item">DEĞERLEME <strong>${fmtMoney(res.valuation)}</strong></span>`,
+        `<span class="ticker-item">LTV/CAC <strong class="t-volt">${res.ltvCac.toFixed(1)}x</strong></span>`,
+        `<span class="ticker-item">PAYBACK <strong>${res.payback.toFixed(1)} AY</strong></span>`,
+        `<span class="ticker-item">TR BORDRO (${payroll.headcount} KİŞİ) <strong class="t-coral">${fmtMoney(payroll.totalTeamUSD)}</strong></span>`,
+        `<span class="ticker-item">TR KVKK UYUM <strong>${done}/6</strong></span>`
+      ].join('');
+      document.getElementById('tickerTrack').innerHTML = items + items;
+    }
+
     function calcPayroll() {
       const headcount = Math.max(0, Number(document.getElementById('pay-headcount').value) || 0);
       const gross = Math.max(0, Number(document.getElementById('pay-gross').value) || 0);
@@ -1111,19 +1406,19 @@
         <div class="kv-row"><span>SGK Matrahı</span><strong>${fmtTRY(sgkBase)}</strong></div>
         <div class="kv-row"><span>SGK İşçi (%14)</span><strong>-${fmtTRY(sgkEmp)}</strong></div>
         <div class="kv-row"><span>İşsizlik İşçi (%1)</span><strong>-${fmtTRY(unempEmp)}</strong></div>
-        <div class="kv-row"><span>Gelir Vergisi (%15 dilim)</span><strong>-${fmtTRY(gv)}</strong></div>
+        <div class="kv-row"><span>Gelir Vergisi (%15)</span><strong>-${fmtTRY(gv)}</strong></div>
         <div class="kv-row"><span>Damga Vergisi (%0,759)</span><strong>-${fmtTRY(stamp)}</strong></div>
-        <div class="kv-row"><span>Yemek + Yol Yardımı</span><strong style="color:#6ee7b7;">+${fmtTRY(meal + road)}</strong></div>
-        <div class="kv-row"><span>Tahmini Net Ele Geçen</span><strong style="color:#6ee7b7;">${fmtTRY(netSalary)}</strong></div>
+        <div class="kv-row"><span>Yemek + Yol</span><strong style="color:var(--volt);">+${fmtTRY(meal + road)}</strong></div>
+        <div class="kv-row"><span>Tahmini Net</span><strong style="color:var(--volt);">${fmtTRY(netSalary)}</strong></div>
       `;
 
       document.getElementById('payroll-employer-rows').innerHTML = `
-        <div class="kv-row"><span>Brüt + Yardımlar (1 Kişi)</span><strong>${fmtTRY(sgkBase + meal + road)}</strong></div>
+        <div class="kv-row"><span>Brüt + Yardımlar</span><strong>${fmtTRY(sgkBase + meal + road)}</strong></div>
         <div class="kv-row"><span>SGK İşveren (%15,5)</span><strong>${fmtTRY(sgkEmployer)}</strong></div>
         <div class="kv-row"><span>İşsizlik İşveren (%2)</span><strong>${fmtTRY(unempEmployer)}</strong></div>
-        <div class="kv-row"><span>Kişi Başı İşveren Maliyeti</span><strong style="color:#fcd34d;">${fmtTRY(perPersonCostTRY)}</strong></div>
+        <div class="kv-row"><span>Kişi Başı Maliyet</span><strong style="color:var(--amber);">${fmtTRY(perPersonCostTRY)}</strong></div>
         <div class="kv-row"><span>Ekip Sayısı</span><strong>${headcount} kişi</strong></div>
-        <div class="kv-row"><span>Aylık Toplam Ekip Maliyeti (₺)</span><strong style="color:#fda4af;">${fmtTRY(totalTeamTRY)}</strong></div>
+        <div class="kv-row"><span>Aylık Ekip Maliyeti (₺)</span><strong style="color:var(--coral);">${fmtTRY(totalTeamTRY)}</strong></div>
         <div class="kv-row"><span>USD Karşılığı</span><strong>$${Math.round(totalTeamUSD).toLocaleString('en-US')}</strong></div>
       `;
 
@@ -1145,11 +1440,7 @@
 
     function simulate(p, monthlyPayrollUSD) {
       const rows = [];
-      let active = 0;
-      let totalRev = 0;
-      let cumProfit = 0;
-      let breakEvenMonth = null;
-
+      let active = 0, totalRev = 0, cumProfit = 0, breakEvenMonth = null;
       for (let m = 1; m <= 12; m++) {
         const traffic = Math.round(p.visitors * Math.pow(1 + p.growth, m - 1));
         const newCust = Math.max(1, Math.round(traffic * p.conv));
@@ -1164,23 +1455,17 @@
         cumProfit += netProfit;
         if (breakEvenMonth === null && netProfit > 0) breakEvenMonth = m;
 
-        rows.push({
-          month: m, traffic, newCust, churned, active, mrr, grossProfit, acqCost,
-          payroll: monthlyPayrollUSD, netProfit
-        });
+        rows.push({ month: m, traffic, newCust, churned, active, mrr, grossProfit, acqCost, payroll: monthlyPayrollUSD, netProfit });
       }
-
       const ltv = (p.arpu * p.margin) / Math.max(0.005, p.churn);
       const ltvCac = ltv / Math.max(1, p.cac);
       const payback = p.cac / Math.max(1, p.arpu * p.margin);
       const arr = rows[11].mrr * 12;
-      const valuation = arr * p.mult;
-
-      return { rows, totalRev, cumProfit, breakEvenMonth, ltv, ltvCac, payback, arr, valuation };
+      return { rows, totalRev, cumProfit, breakEvenMonth, ltv, ltvCac, payback, arr, valuation: arr * p.mult };
     }
 
     function drawChart(rows) {
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
 
@@ -1188,8 +1473,7 @@
       canvas.height = Math.round(rect.height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const w = rect.width;
-      const h = rect.height;
+      const w = rect.width, h = rect.height;
       const pad = { top: 20, right: 16, bottom: 32, left: 68 };
       const plotW = w - pad.left - pad.right;
       const plotH = h - pad.top - pad.bottom;
@@ -1201,10 +1485,10 @@
       const span = maxVal - minVal || 1;
       const yOf = v => pad.top + ((maxVal - v) / span) * plotH;
 
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.strokeStyle = 'rgba(160, 165, 185, 0.13)';
       ctx.lineWidth = 1;
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '11px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillStyle = '#a2a7b8';
+      ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textAlign = 'right';
 
       for (let i = 0; i <= 4; i++) {
@@ -1219,7 +1503,7 @@
 
       const zeroY = yOf(0);
       if (minVal < 0) {
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.strokeStyle = 'rgba(255, 90, 54, 0.45)';
         ctx.beginPath();
         ctx.moveTo(pad.left, zeroY);
         ctx.lineTo(w - pad.right, zeroY);
@@ -1227,33 +1511,37 @@
       }
 
       const stepX = plotW / rows.length;
-      const barW = Math.max(10, stepX * 0.42);
+      const barW = Math.max(10, stepX * 0.44);
 
       if (hoveredIdx >= 0 && hoveredIdx < rows.length) {
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.06)';
+        ctx.fillStyle = 'rgba(255, 90, 54, 0.08)';
         ctx.fillRect(pad.left + hoveredIdx * stepX, pad.top, stepX, plotH);
       }
 
+      // MRR Bars — Solar Coral Gradient
       rows.forEach((r, idx) => {
         const x = pad.left + idx * stepX + (stepX - barW) / 2;
         const y = yOf(r.mrr);
         const bh = Math.max(2, zeroY - y);
         const grad = ctx.createLinearGradient(0, y, 0, zeroY);
-        grad.addColorStop(0, idx === hoveredIdx ? '#34d399' : '#10b981');
-        grad.addColorStop(1, 'rgba(16, 185, 129, 0.18)');
+        grad.addColorStop(0, idx === hoveredIdx ? '#ff7a59' : '#ff5a36');
+        grad.addColorStop(1, 'rgba(255, 90, 54, 0.16)');
         ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.roundRect(x, y, barW, bh, [6, 6, 0, 0]);
-        ctx.fill();
+        ctx.fillRect(x, y, barW, bh);
 
-        ctx.fillStyle = idx === hoveredIdx ? '#f8fafc' : '#94a3b8';
+        // Top bright cap
+        ctx.fillStyle = '#ff987d';
+        ctx.fillRect(x, y, barW, 2);
+
+        ctx.fillStyle = idx === hoveredIdx ? '#f8fafc' : '#a2a7b8';
         ctx.textAlign = 'center';
         ctx.fillText('A' + r.month, x + barW / 2, h - 10);
       });
 
+      // CAC Dashed Line — Amber
       ctx.save();
       ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 1.6;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
       rows.forEach((r, idx) => {
@@ -1265,7 +1553,8 @@
       ctx.stroke();
       ctx.restore();
 
-      ctx.strokeStyle = '#38bdf8';
+      // Net Profit Line — Acid Volt
+      ctx.strokeStyle = '#d4ff33';
       ctx.lineWidth = 2.6;
       ctx.beginPath();
       rows.forEach((r, idx) => {
@@ -1279,13 +1568,11 @@
       rows.forEach((r, idx) => {
         const cx = pad.left + idx * stepX + stepX / 2;
         const cy = yOf(r.netProfit);
-        ctx.fillStyle = '#05070b';
-        ctx.beginPath();
-        ctx.arc(cx, cy, idx === hoveredIdx ? 5.5 : 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#38bdf8';
+        ctx.fillStyle = '#0e1015';
+        ctx.fillRect(cx - 4, cy - 4, 8, 8);
+        ctx.strokeStyle = '#d4ff33';
         ctx.lineWidth = 2;
-        ctx.stroke();
+        ctx.strokeRect(cx - 4, cy - 4, 8, 8);
       });
 
       chartGeometry = { pad, stepX };
@@ -1299,7 +1586,7 @@
           <div class="law-meta">
             <div class="law-title">
               <span>${law.title}</span>
-              <span class="pill ${law.checked ? 'pill-ok' : 'pill-bad'}">${law.penaltyLabel}</span>
+              <span class="pill ${law.checked ? 'pill-volt' : 'pill-bad'}">${law.penaltyLabel}</span>
             </div>
             <div class="law-desc">${law.desc}</div>
           </div>
@@ -1311,6 +1598,7 @@
           TR_LAWS[Number(cb.dataset.lawIdx)].checked = cb.checked;
           renderLaws();
           updateLawKPIs();
+          if (latestResult) updateTicker(latestResult, latestResult.payroll);
         });
       });
       updateLawKPIs();
@@ -1324,7 +1612,7 @@
       document.getElementById('kpi-law-score').textContent = pct + '%';
       const pill = document.getElementById('kpi-law-pill');
       pill.textContent = `${done}/${TR_LAWS.length}`;
-      pill.className = 'pill ' + (done === TR_LAWS.length ? 'pill-ok' : done >= 4 ? 'pill-warn' : 'pill-bad');
+      pill.className = 'pill ' + (done === TR_LAWS.length ? 'pill-volt' : done >= 4 ? 'pill-warn' : 'pill-bad');
       document.getElementById('kpi-law-risk').textContent =
         openRisk === 0 ? 'Tüm 6 başlık onaylı' : 'Açık risk tavanı: ' + fmtTRY(openRisk);
     }
@@ -1343,8 +1631,8 @@
       document.getElementById('contentCalendarBody').innerHTML = CONTENT_ITEMS.map(item => `
         <tr>
           <td>${item.idea}</td>
-          <td style="white-space:nowrap;">${item.date}</td>
-          <td><span class="pill pill-info">${item.status}</span></td>
+          <td style="white-space:nowrap; font-family:var(--mono);">${item.date}</td>
+          <td><span class="pill pill-volt">${item.status}</span></td>
         </tr>
       `).join('');
     }
@@ -1366,21 +1654,42 @@
         return r.arr;
       }));
 
-      let html = '<thead><tr><th>Aylık Churn \\ ARPU</th>' +
+      let html = '<thead><tr><th>Churn \\ ARPU</th>' +
         arpus.map(a => `<th style="text-align:center;">${fmtMoney(a)}</th>`).join('') +
         '</tr></thead><tbody>';
 
       churns.forEach((ch, rIdx) => {
-        html += `<tr><td style="font-weight:700;">%${ch.toFixed(1)} Churn</td>`;
+        html += `<tr><td style="font-weight:700; font-family:var(--mono);">%${ch.toFixed(1)}</td>`;
         arpus.forEach((_, cIdx) => {
           const val = grid[rIdx][cIdx];
           const ratio = Math.min(1, val / maxArr);
-          html += `<td><div class="heat-cell" style="background:rgba(16,185,129,${(0.08 + ratio * 0.42).toFixed(2)});">${fmtMoney(val)}</div></td>`;
+          html += `<td><div class="heat-cell" style="background:rgba(255,90,54,${(0.10 + ratio * 0.45).toFixed(2)});">${fmtMoney(val)}</div></td>`;
         });
         html += '</tr>';
       });
       html += '</tbody>';
       document.getElementById('matrixTable').innerHTML = html;
+    }
+
+    function updateLeadLinks() {
+      const name = (document.getElementById('lead-name').value || '').trim();
+      const service = document.getElementById('lead-service').value;
+      const note = (document.getElementById('lead-note').value || '').trim();
+      const arrTxt = latestResult ? fmtMoney(latestResult.arr) : '';
+      const msg = [
+        'Merhaba Yunus Emre Bey, VECTRA ücretsiz aracınız üzerinden ulaşıyorum.',
+        name ? 'Ad/Şirket: ' + name : '',
+        'İhtiyaç: ' + service,
+        note ? 'Not: ' + note : '',
+        arrTxt ? '(Simülasyon hedef ARR: ' + arrTxt + ')' : ''
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('cta-wa-link').href =
+        'https://wa.me/905330849027?text=' + encodeURIComponent(msg);
+      document.getElementById('cta-mail-link').href =
+        'mailto:saglam.yunsemre12@gmail.com?subject=' +
+        encodeURIComponent('Yazılım & Otomasyon Danışmanlığı — ' + service) +
+        '&body=' + encodeURIComponent(msg);
     }
 
     function render() {
@@ -1399,8 +1708,7 @@
       const res = simulate(p, payroll.activeCostUSD);
       latestResult = { params: p, payroll, ...res };
 
-      const first = res.rows[0];
-      const last = res.rows[11];
+      const first = res.rows[0], last = res.rows[11];
       const growthPct = first.mrr > 0 ? Math.round(((last.mrr - first.mrr) / first.mrr) * 100) : 0;
 
       document.getElementById('kpi-mrr').textContent = fmtMoney(last.mrr);
@@ -1415,7 +1723,7 @@
 
       const hp = document.getElementById('kpi-health-pill');
       hp.textContent = res.ltvCac >= 3 ? 'Güçlü' : res.ltvCac >= 1.5 ? 'Sınırda' : 'Riskli';
-      hp.className = 'pill ' + (res.ltvCac >= 3 ? 'pill-ok' : res.ltvCac >= 1.5 ? 'pill-warn' : 'pill-bad');
+      hp.className = 'pill ' + (res.ltvCac >= 3 ? 'pill-volt' : res.ltvCac >= 1.5 ? 'pill-warn' : 'pill-bad');
 
       document.getElementById('kpi-payroll').textContent = fmtMoney(payroll.totalTeamUSD);
       document.getElementById('kpi-payroll-sub').textContent =
@@ -1428,31 +1736,33 @@
 
       document.getElementById('diag-lever').textContent =
         p.churn >= 0.05
-          ? `Aylık %${(p.churn * 100).toFixed(1)} churn birleşik büyümeyi yavaşlatıyor. Tutundurmayı iyileştirmek en güçlü kaldıraç.`
-          : `Churn kontrollü. Yıllık peşin plan ve üst paket (upsell) ile nakit döngüsü hızlandırılabilir.`;
+          ? `Aylık %${(p.churn * 100).toFixed(1)} churn birleşik büyümeyi frenliyor. Tutundurmayı iyileştirmek en güçlü kaldıraç.`
+          : `Churn dengeli. Yıllık peşin plan ve üst paket (upsell) ile nakit döngüsü hızlandırılabilir.`;
 
       document.getElementById('diag-cash').textContent =
         res.breakEvenMonth
           ? `Bordro dahil ${res.breakEvenMonth}. ayda net kâra geçiliyor. 12 ay kümülatif net nakit: ${fmtMoney(res.cumProfit)}.`
-          : `Mevcut CAC + bordro yükü ile 12 ay boyunca nakit yatırımı gerekiyor (${fmtMoney(res.cumProfit)}).`;
+          : `Mevcut CAC + bordro yükü ile 12 ay nakit yatırımı gerekiyor (${fmtMoney(res.cumProfit)}).`;
 
       document.getElementById('ledgerBody').innerHTML = res.rows.map(r => `
         <tr>
-          <td style="font-weight:700;">${r.month}. Ay</td>
+          <td style="font-weight:700; font-family:var(--mono);">${r.month}. Ay</td>
           <td>${r.traffic.toLocaleString('tr-TR')}</td>
           <td>+${r.newCust.toLocaleString('tr-TR')}</td>
-          <td style="color:#fda4af;">-${r.churned.toLocaleString('tr-TR')}</td>
+          <td style="color:var(--crimson);">-${r.churned.toLocaleString('tr-TR')}</td>
           <td>${r.active.toLocaleString('tr-TR')}</td>
           <td style="font-weight:700;">${fmtMoney(r.mrr)}</td>
           <td>${fmtMoney(r.grossProfit)}</td>
-          <td style="color:#fcd34d;">${fmtMoney(r.acqCost)}</td>
-          <td style="color:#cbd5e1;">${fmtMoney(r.payroll)}</td>
-          <td style="font-weight:700; color:${r.netProfit >= 0 ? '#6ee7b7' : '#fda4af'};">${fmtMoney(r.netProfit)}</td>
+          <td style="color:var(--amber);">${fmtMoney(r.acqCost)}</td>
+          <td>${fmtMoney(r.payroll)}</td>
+          <td style="font-weight:700; color:${r.netProfit >= 0 ? 'var(--volt)' : 'var(--crimson)'};">${fmtMoney(r.netProfit)}</td>
         </tr>
       `).join('');
 
       drawChart(res.rows);
       renderMatrix(p, payroll.activeCostUSD);
+      updateTicker(res, payroll);
+      updateLeadLinks();
     }
 
     function applyConfig(cfg, presetKey) {
@@ -1475,7 +1785,7 @@
       URL.revokeObjectURL(url);
     }
 
-    // Bind events
+    /* Events */
     Object.values(els).forEach(input => input.addEventListener('input', () => {
       document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
       render();
@@ -1486,6 +1796,11 @@
       document.getElementById(id).addEventListener('change', render);
     });
 
+    ['lead-name', 'lead-service', 'lead-note'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateLeadLinks);
+      document.getElementById(id).addEventListener('change', updateLeadLinks);
+    });
+
     currencyEl.addEventListener('change', render);
 
     document.querySelectorAll('.preset-btn').forEach(btn => {
@@ -1494,13 +1809,17 @@
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('view-' + btn.dataset.tab).classList.add('active');
-        if (btn.dataset.tab === 'overview' && latestResult) {
-          requestAnimationFrame(() => drawChart(latestResult.rows));
-        }
+        const switchTab = () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('view-' + btn.dataset.tab).classList.add('active');
+          if (btn.dataset.tab === 'overview' && latestResult) {
+            requestAnimationFrame(() => drawChart(latestResult.rows));
+          }
+        };
+        if (document.startViewTransition) document.startViewTransition(switchTab);
+        else switchTab();
       });
     });
 
@@ -1510,44 +1829,18 @@
       document.getElementById('danismanlik').scrollIntoView({ behavior: 'smooth' });
     });
 
-    function updateLeadLinks() {
-      const name = (document.getElementById('lead-name').value || '').trim();
-      const service = document.getElementById('lead-service').value;
-      const note = (document.getElementById('lead-note').value || '').trim();
-      const arrTxt = latestResult ? fmtMoney(latestResult.arr) : '';
-      const msg = [
-        'Merhaba Yunus Emre Bey, AURA OS ücretsiz aracınız üzerinden ulaşıyorum.',
-        name ? 'Ad/Şirket: ' + name : '',
-        'İhtiyaç: ' + service,
-        note ? 'Not: ' + note : '',
-        arrTxt ? '(Simülasyon hedef ARR: ' + arrTxt + ')' : ''
-      ].filter(Boolean).join('\n');
-
-      document.getElementById('cta-wa-link').href =
-        'https://wa.me/905330849027?text=' + encodeURIComponent(msg);
-      document.getElementById('cta-mail-link').href =
-        'mailto:saglam.yunsemre12@gmail.com?subject=' +
-        encodeURIComponent('Yazılım & Otomasyon Danışmanlığı — ' + service) +
-        '&body=' + encodeURIComponent(msg);
-    }
-
-    ['lead-name', 'lead-service', 'lead-note'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateLeadLinks);
-      document.getElementById(id).addEventListener('change', updateLeadLinks);
-    });
-
     document.getElementById('btn-csv').addEventListener('click', () => {
       if (!latestResult) return;
       const head = 'Ay,Ziyaretci,Yeni,Kayip,Aktif,MRR_USD,Brut_Kar_USD,CAC_USD,Bordro_USD,Net_Kar_USD\n';
       const body = latestResult.rows.map(r =>
         `${r.month},${r.traffic},${r.newCust},${r.churned},${r.active},${r.mrr.toFixed(2)},${r.grossProfit.toFixed(2)},${r.acqCost.toFixed(2)},${r.payroll.toFixed(2)},${r.netProfit.toFixed(2)}`
       ).join('\n');
-      downloadFile('aura-os-drive-projeksiyon.csv', head + body, 'text/csv;charset=utf-8;');
+      downloadFile('vectra-projeksiyon.csv', head + body, 'text/csv;charset=utf-8;');
     });
 
     document.getElementById('btn-json').addEventListener('click', () => {
       if (!latestResult) return;
-      downloadFile('aura-os-drive-projeksiyon.json', JSON.stringify({
+      downloadFile('vectra-projeksiyon.json', JSON.stringify({
         ...latestResult,
         legalChecklist: TR_LAWS,
         contentCalendar: CONTENT_ITEMS
@@ -1557,7 +1850,7 @@
     document.getElementById('btn-copy-law').addEventListener('click', () => {
       const txt = 'Türkiye 2026 6 Başlıklı Yasal & KVKK Kod Denetimi:\n' +
         TR_LAWS.map(l => `- [${l.checked ? 'X' : ' '}] ${l.title} (${l.penaltyLabel}): ${l.desc}`).join('\n');
-      navigator.clipboard.writeText(txt).then(() => showToast('Hukuk denetim özeti kopyalandı'));
+      navigator.clipboard.writeText(txt).then(() => showToast('Hukuk özeti kopyalandı'));
     });
 
     document.getElementById('fin-ticker').addEventListener('input', renderFinancePrompts);
@@ -1565,7 +1858,7 @@
     document.querySelectorAll('.copy-prompt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const text = document.getElementById(btn.dataset.prompt).textContent;
-        navigator.clipboard.writeText(text).then(() => showToast('Ajan promptu kopyalandı'));
+        navigator.clipboard.writeText(text).then(() => showToast('Şablon kopyalandı'));
       });
     });
 
@@ -1588,13 +1881,13 @@
         hoveredIdx = idx;
         const r = latestResult.rows[idx];
         tooltip.innerHTML = `
-          <div style="font-weight:700; margin-bottom:4px;">${r.month}. Ay Özeti</div>
-          <div style="color:#6ee7b7;">MRR: ${fmtMoney(r.mrr)}</div>
-          <div style="color:#7dd3fc;">Net Kâr: ${fmtMoney(r.netProfit)}</div>
-          <div style="color:#fcd34d;">CAC: ${fmtMoney(r.acqCost)}</div>
-          <div style="color:#cbd5e1;">Bordro: ${fmtMoney(r.payroll)}</div>
+          <div style="font-weight:700; margin-bottom:4px; color:#f8fafc;">// ${r.month}. AY ÖZETİ</div>
+          <div style="color:#ff5a36;">MRR: ${fmtMoney(r.mrr)}</div>
+          <div style="color:#d4ff33;">NET KÂR: ${fmtMoney(r.netProfit)}</div>
+          <div style="color:#f59e0b;">CAC: ${fmtMoney(r.acqCost)}</div>
+          <div style="color:#a2a7b8;">BORDRO: ${fmtMoney(r.payroll)}</div>
         `;
-        tooltip.style.left = Math.min(rect.width - 185, Math.max(10, x + 12)) + 'px';
+        tooltip.style.left = Math.min(rect.width - 195, Math.max(10, x + 12)) + 'px';
         tooltip.style.top = '12px';
         tooltip.style.opacity = '1';
         drawChart(latestResult.rows);
@@ -1619,7 +1912,6 @@
     renderFinancePrompts();
     renderCalendar();
     render();
-    updateLeadLinks();
   </script>
 </body>
 </html>
